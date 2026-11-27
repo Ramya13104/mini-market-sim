@@ -60,12 +60,19 @@ void testSimulatorInvariants() {
     }
 }
 
+void testMovingAverageEmpty() {
+    MovingAverage ma(3);
+    CHECK(!ma.ready());
+    CHECK(std::fabs(ma.value() - 0.0) < 1e-9);
+}
+
 int main() {
     testMovingAverage();
     testMovingAverageInvalidWindow();
     testSimulatorIsDeterministic();
     testSimulatorInvariants();
-
+    testMovingAverageEmpty();
+    
     if (failures == 0) {
         std::cout << "All tests passed\n";
         return 0;
