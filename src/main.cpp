@@ -15,7 +15,7 @@ int main(int argc, char* argv[]) {
         }
     }
 
-    PriceSimulator sim("AAPL", 150.00, 0.002, 42);
+    PriceSimulator sim("BTCUSD", 150.00, 0.002, 42);
     MovingAverage sma(5);
 
     std::cout << std::fixed << std::setprecision(2);
